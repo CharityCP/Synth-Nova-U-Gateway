@@ -1,4 +1,4 @@
-# The Unity Nexus— Signup Page
+# The Unity Nexus— Synth Nova Universe Gateway
 
 This page is part of the Synth Nova arc: What we do, why to join, and a form to sign up.
 
