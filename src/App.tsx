@@ -1,4 +1,8 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect } from 'react';
+import { AccountPage } from './auth/AccountPage';
+import { accountUrl } from './auth/authUrls';
+import { SiteFooter, SiteHeader } from './components/SiteChrome';
+import { isSupabaseConfigured } from './lib/supabase';
 
 const baseUrl = import.meta.env.BASE_URL;
 const imageUrl = (filename: string) => `${baseUrl}images/${filename}`;
@@ -105,52 +109,6 @@ const experiences: Experience[] = [
   },
 ];
 
-function SiteHeader({ aboutPage = false }: { aboutPage?: boolean }) {
-  const homeLink = aboutPage ? baseUrl : '#welcome';
-  const factionLink = '#factions';
-  const exploreLink = aboutPage ? `${baseUrl}#explore` : '#explore';
-  const citizenLink = aboutPage ? `${baseUrl}#citizen-preview` : '#citizen-preview';
-
-  return (
-    <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
-      <header className="site-header">
-        <a className="site-brand" href={baseUrl} aria-label="Synth Nova Universe Gateway home">
-          <span className="brand-mark" aria-hidden="true">SN</span>
-          <span>
-            <span className="brand-title">Synth Nova</span>
-            <span className="brand-subtitle">Universe Gateway</span>
-          </span>
-        </a>
-        <nav aria-label="Primary navigation">
-          <ul>
-            <li><a href={homeLink}>{aboutPage ? 'Gateway' : 'Welcome'}</a></li>
-            <li><a href={factionLink}>Factions</a></li>
-            <li><a href={exploreLink}>Explore</a></li>
-            <li><a href={citizenLink}>Citizens</a></li>
-            <li>
-              <a href={`${baseUrl}about.html`} aria-current={aboutPage ? 'page' : undefined}>
-                About
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </header>
-    </>
-  );
-}
-
-function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <p>A universe of stories by Charity Perkins.</p>
-      <p>© 2026 Synth Nova Universe</p>
-    </footer>
-  );
-}
-
 function HomeHero() {
   return (
     <section className="hero" id="welcome" aria-labelledby="welcome-title">
@@ -166,16 +124,18 @@ function HomeHero() {
         <h1 id="welcome-title">Enter the Synth Nova Universe</h1>
         <p className="hero-tagline">The future is not written. It is ours to create.</p>
         <p className="hero-credit">A universe of stories by Charity Perkins</p>
-        <div className="hero-actions" aria-label="Citizen previews">
-          <a className="button-link" href="#citizen-preview">
-            Become a Citizen <span className="button-caption">Preview only</span>
+        <div className="hero-actions" aria-label="Citizen account access">
+          <a className="button-link" href={accountUrl('register')}>
+            Become a Citizen <span className="button-caption">Register</span>
           </a>
-          <a className="button-link button-link-secondary" href="#citizen-login">
-            Citizen Login <span className="button-caption">Preview only</span>
+          <a className="button-link button-link-secondary" href={accountUrl('login')}>
+            Citizen Login <span className="button-caption">Sign in</span>
           </a>
         </div>
         <p className="hero-notice">
-          Registration and login are previews. Authentication is not available yet.
+          {isSupabaseConfigured
+            ? 'Secure registration requires email confirmation.'
+            : 'Secure Citizen access is not configured yet. No account details are collected.'}
         </p>
       </div>
       <a className="hero-discover" href="#universe-story">
@@ -278,53 +238,33 @@ function ExperienceCards() {
   );
 }
 
-function CitizenPreview() {
-  const [previewSubmitted, setPreviewSubmitted] = useState(false);
-
-  function handlePreviewSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setPreviewSubmitted(true);
-  }
-
+function CitizenAccessSection() {
   return (
     <section className="content-section citizen-section" id="citizen-preview" aria-labelledby="citizen-title">
       <div className="section-heading">
         <p className="eyebrow">Citizen access</p>
         <h2 id="citizen-title">Your journey starts here</h2>
         <p>
-          Citizen registration and login are previews only. No account is created,
-          and authentication is not available yet.
+          Create an account with email confirmation or securely sign in to your
+          Citizen Dashboard. Faction membership is not required.
         </p>
       </div>
       <div className="citizen-options">
         <article className="citizen-option">
           <h3>Become a Citizen</h3>
-          <p>Preview the experience without providing personal information.</p>
-          <form onSubmit={handlePreviewSubmit}>
-            <label htmlFor="citizen-interest">What would you like to explore?</label>
-            <select id="citizen-interest" defaultValue="archive">
-              <option value="archive">The universe and its stories</option>
-              <option value="factions">The factions</option>
-              <option value="language">Ætherian language and culture</option>
-              <option value="missions">Missions and transmissions</option>
-            </select>
-            <button type="submit">Preview registration</button>
-            <p className="form-status" role="status" aria-live="polite">
-              {previewSubmitted
-                ? 'Preview only. Nothing was transmitted or saved, and no account was created.'
-                : ''}
-            </p>
-          </form>
+          <p>Register with an email address, password, and display name.</p>
+          <a className="button-link" href={accountUrl('register')}>Create an account</a>
         </article>
         <article className="citizen-option login-option" id="citizen-login">
           <h3>Citizen Login</h3>
-          <p>Returning Citizens will be able to sign in when secure authentication is ready.</p>
-          <span className="coming-soon-label">Preview only · Login unavailable</span>
+          <p>Access your profile and Level 0 orientation dashboard.</p>
+          <a className="button-link button-link-secondary" href={accountUrl('login')}>Sign in</a>
         </article>
       </div>
       <p className="privacy-note">
-        This preview does not request personal information, use authentication, or
-        transmit or save your selection.
+        {!isSupabaseConfigured
+          ? 'Authentication is not configured. The account page does not request or send account information.'
+          : 'Submitted account details are processed by Supabase Auth. The Gateway does not store passwords in citizen profiles.'}
       </p>
     </section>
   );
@@ -413,7 +353,7 @@ function HomePage() {
             <ExperienceCards />
           </section>
 
-          <CitizenPreview />
+          <CitizenAccessSection />
         </div>
       </main>
       <SiteFooter />
@@ -451,13 +391,16 @@ function AboutPage() {
 }
 
 export default function App() {
-  const aboutPage = window.location.pathname.endsWith('/about.html');
+  const accountPage = window.location.pathname.endsWith('/account.html');
+  const aboutPage = !accountPage && window.location.pathname.endsWith('/about.html');
 
   useEffect(() => {
-    document.title = aboutPage
-      ? 'Choose Your Place in the Story — Synth Nova Universe'
-      : 'Enter the Synth Nova Universe — Universe Gateway';
-  }, [aboutPage]);
+    if (!accountPage) {
+      document.title = aboutPage
+        ? 'Choose Your Place in the Story — Synth Nova Universe'
+        : 'Enter the Synth Nova Universe — Universe Gateway';
+    }
+  }, [aboutPage, accountPage]);
 
-  return aboutPage ? <AboutPage /> : <HomePage />;
+  return accountPage ? <AccountPage /> : aboutPage ? <AboutPage /> : <HomePage />;
 }

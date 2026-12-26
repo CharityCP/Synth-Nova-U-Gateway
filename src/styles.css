@@ -680,6 +680,251 @@ button:hover {
   text-align: center;
 }
 
+.account-main {
+  min-height: 55vh;
+  padding-top: clamp(2rem, 6vw, 5rem);
+}
+
+.account-card {
+  width: min(100%, 42rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(112 230 243 / 8%), transparent 55%),
+    var(--color-surface);
+}
+
+.account-card h1,
+.dashboard-heading h1 {
+  margin: 0 0 0.8rem;
+  color: var(--color-text);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.5rem, 4vw, 2.3rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.account-description,
+.account-card > p:not(.eyebrow) {
+  color: var(--color-muted);
+}
+
+.account-form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.account-form > label:not(.consent-control) {
+  display: grid;
+  gap: 0.35rem;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.account-form input:not([type='checkbox']) {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgb(191 208 212 / 55%);
+  border-radius: 0.3rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  font: inherit;
+}
+
+.account-form input:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 3px;
+}
+
+.account-form button {
+  justify-self: start;
+}
+
+.account-form button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.consent-control {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.consent-control input {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  margin-top: 0.2rem;
+  accent-color: var(--color-cyan);
+}
+
+.auth-feedback {
+  margin: 0.25rem 0;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  color: var(--color-cyan);
+  background: rgb(7 31 43 / 55%);
+}
+
+.auth-feedback--error {
+  border-color: rgb(255 164 164 / 65%);
+  color: #ffd0d0;
+}
+
+.auth-feedback--success {
+  color: #b8f5e3;
+}
+
+.account-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 1.1rem;
+}
+
+.account-card .privacy-note {
+  text-align: left;
+}
+
+.registration-blockers {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.25rem 0;
+  padding-left: 1.3rem;
+  color: var(--color-muted);
+}
+
+.registration-blockers li::marker {
+  color: var(--color-gold);
+}
+
+.dashboard-section {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-radius: 0.7rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(112 230 243 / 7%), transparent 50%),
+    var(--color-surface);
+}
+
+.dashboard-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.dashboard-heading h1 {
+  margin-bottom: 0;
+}
+
+.dashboard-loading {
+  padding: 1rem 0;
+  color: var(--color-cyan);
+}
+
+.citizen-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.citizen-summary p {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.35rem;
+  background: rgb(7 31 43 / 55%);
+}
+
+.citizen-summary span {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.citizen-summary strong {
+  overflow-wrap: anywhere;
+  color: var(--color-cyan);
+}
+
+.orientation-progress {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.25rem 0 2rem;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.45rem;
+  background: rgb(7 31 43 / 45%);
+}
+
+.orientation-progress h2,
+.dashboard-doors h2 {
+  margin: 0 0 0.4rem;
+  color: var(--color-text);
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  font-weight: 600;
+}
+
+.orientation-progress p:not(.eyebrow) {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.dashboard-door-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-door {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 12rem;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface-raised);
+}
+
+.dashboard-door.is-coming-soon {
+  border-style: dashed;
+}
+
+.dashboard-door h3 {
+  margin: 0 0 0.5rem;
+  color: var(--color-text);
+  font-size: 1.05rem;
+}
+
+.dashboard-door > p:not(.eyebrow) {
+  margin: 0 0 1rem;
+  color: var(--color-muted);
+}
+
+.dashboard-door > a,
+.dashboard-door > .coming-soon-label {
+  margin-top: auto;
+}
+
 .about-main {
   padding-top: clamp(2rem, 6vw, 5rem);
 }
@@ -825,6 +1070,16 @@ button:hover {
     grid-template-columns: 1fr;
   }
 
+  .citizen-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-heading,
+  .orientation-progress {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .story-image {
     max-width: 36rem;
     margin: 0 auto;
@@ -844,7 +1099,8 @@ button:hover {
 
   .faction-grid,
   .experience-grid,
-  .citizen-options {
+  .citizen-options,
+  .dashboard-door-grid {
     grid-template-columns: 1fr;
   }
 
